@@ -1,59 +1,85 @@
-# Secure Command — SSH Service Discovery
-
-## Overview
-
-Secure Command is a Hackviser training lab documented as an exercise involving SSH discovery and access to a remote lab environment.
+# Secure Command — SSH Access and System Enumeration
 
 ## Objective
 
-Identify SSH on the authorized target, investigate the available remote-access path, and locate the lab's hidden flag evidence.
+Use the SSH service to access the authorized lab host, enumerate the system and locate hidden flag information.
 
-## Tools and concepts
+## Tools and services
 
 - Nmap
 - SSH
-- Network reconnaissance
-- Secure remote administration
+- `whoami`, `pwd`, `ls`, `cd`, `su`, `ls -la`
 
 ## Methodology
 
-1. Performed Nmap reconnaissance against the Hackviser lab target.
-2. Identified SSH as an exposed service.
-3. Investigated SSH access within the authorized training environment.
-4. Explored the environment and located hidden flag(s).
+### 1. Reconnaissance
 
-Exact target address, port, command syntax, authentication details, privilege level, and flag value are not present in the retained notes. Add these only from your own lab evidence.
+The target was scanned using:
 
-## Findings
+```bash
+nmap <target_ip> -sV -vvv
+```
 
-- **Service identified:** SSH
-- **Discovery method:** Nmap
-- **Recorded outcome:** SSH access enabled exploration of the lab environment and discovery of hidden flags.
+The scan revealed an active SSH service.
+
+### 2. SSH connection
+
+The provided lab username and password were used to connect:
+
+```bash
+ssh username@<target_host>
+```
+
+### 3. System enumeration
+
+The following commands were used:
+
+```bash
+whoami
+pwd
+ls
+cd <directory>
+su
+ls -la
+```
+
+- `whoami` confirms the currently logged-in user.
+- `pwd` displays the present working directory.
+- `ls` lists visible files and directories.
+- `cd <directory>` changes the working directory.
+- `su` switches to another user account. The lab walkthrough records switching to root using the default password.
+- `ls -la` lists all files, including hidden files.
+
+## Observations
+
+- Nmap identified SSH as an active service.
+- The provided credentials enabled SSH access.
+- The walkthrough records successful switching to the root account using a default password.
+- System enumeration was used to locate hidden flag information.
+
+The published article does not include the target address, SSH port/version, credential values, exact directory path or flag value.
 
 ## Security implications
 
-SSH is generally preferable to Telnet for remote administration, but it still requires secure configuration. Weak passwords, exposed management interfaces, outdated software, and excessive account privileges can increase risk.
+SSH is a secure remote-administration protocol when correctly configured, but weak or default passwords and excessive privileges can still lead to compromise. A default root password is particularly dangerous.
 
 ## Defensive recommendations
 
-- Use key-based authentication where practical and protect private keys.
+- Replace default passwords and enforce strong, unique credentials.
+- Prefer SSH key authentication and protect private keys.
 - Disable direct root login where appropriate.
-- Enforce strong authentication and MFA where supported.
-- Restrict SSH access to trusted hosts or management networks.
-- Keep the SSH server patched and monitor authentication logs.
-- Apply least privilege to user accounts.
+- Restrict SSH access to trusted hosts and management networks.
+- Apply least privilege and remove unnecessary accounts.
+- Monitor SSH authentication and privilege-escalation events.
+
+## Key takeaway
+
+A secure protocol does not compensate for weak identity and access management. Authentication hygiene and privilege control remain essential.
 
 ## Evidence
 
-Add sanitized screenshots to `screenshots/`. Suggested evidence:
-- Nmap output identifying SSH.
-- Redacted SSH session evidence.
-- A screenshot showing the lab objective completed, with flags and credentials obscured if required.
-
-## Lessons learned
-
-The lab reinforced the role of reconnaissance in identifying remote administration services and the importance of secure SSH configuration.
+The original Medium article contained lab screenshots, but the image files are no longer available. No replacement screenshots are presented as original evidence.
 
 ## Scope
 
-This activity was performed in a Hackviser training environment. It must not be replicated against systems without explicit authorization.
+Performed in a Hackviser training environment for educational purposes.

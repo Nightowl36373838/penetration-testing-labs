@@ -1,31 +1,34 @@
-# Hackviser Penetration Testing Labs
+# Hackviser Warmup Machines — Penetration Testing Portfolio
 
-A practical cybersecurity portfolio documenting four authorized, hands-on labs completed in Hackviser. The exercises focus on service discovery, enumeration, controlled access to exposed services, and basic database interaction.
+A practical portfolio documenting four beginner-level Hackviser Warmup Machines completed by **Muse Abdulrahmon**: Arrow, File Hunter, Secure Command, and Query Gate.
 
-> **Scope and authorization:** All activity documented here was performed in Hackviser-provided training environments. Do not run these techniques against systems you do not own or have explicit permission to test.
+The reports are based on the author's published Medium write-up, **“My Hackviser Warmup Journey: 4 Labs That Kickstarted My Penetration Testing Skills”** (29 September 2025), and preserve the techniques and outcomes described there.
 
-## Lab index
+> **Authorization and scope:** These activities were carried out in Hackviser training environments. The commands and techniques are documented for education and authorized security testing only. Never test systems without explicit permission.
 
-| Lab | Focus | Recorded learning outcome |
+## Projects
+
+| Lab | Primary focus | Main services / tools |
 |---|---|---|
-| [Arrow](./01-arrow/README.md) | Telnet service discovery and access | Nmap identified an open Telnet service; Telnet was used as the lab entry point. |
-| [File Hunter](./02-file-hunter/README.md) | FTP enumeration and file access | Nmap service enumeration was followed by an FTP connection and completion of the lab flag objective. |
-| [Secure Command](./03-secure-command/README.md) | SSH service discovery and access | Nmap identified SSH; access to the lab environment enabled discovery of hidden flags. |
-| [Query Gate](./04-query-gate/README.md) | MySQL service discovery and SQL exploration | Nmap identified MySQL; SQL commands were used to inspect databases/tables and complete the lab flag objective. |
+| [Arrow](./01-arrow/README.md) | Initial access and privilege escalation | Nmap, Telnet |
+| [File Hunter](./02-file-hunter/README.md) | FTP enumeration and file retrieval | Nmap, FTP, Linux file commands |
+| [Secure Command](./03-secure-command/README.md) | SSH access and system enumeration | Nmap, SSH, Linux commands |
+| [Query Gate](./04-query-gate/README.md) | MySQL access and database enumeration | Nmap, MySQL, SQL |
 
 ## Skills demonstrated
 
-- Network reconnaissance and port/service discovery with Nmap
-- Enumeration of exposed network services
-- Working with Telnet, FTP, SSH and MySQL in a controlled lab
-- Basic SQL navigation and database inspection
-- Recording technical observations and communicating remediation
-- Applying an authorized, evidence-based testing workflow
+- Network reconnaissance and service/version detection with Nmap
+- Enumeration of Telnet, FTP, SSH and MySQL services
+- Working with remote command-line services in a controlled lab
+- Basic Linux navigation, identity and file-permission commands
+- Database discovery and SQL queries
+- Identifying risks associated with default credentials and exposed services
+- Translating technical observations into defensive recommendations
 
-## Repository structure
+## Repository layout
 
 ```text
-.
+hackviser-penetration-testing-labs/
 ├── README.md
 ├── 01-arrow/
 │   ├── README.md
@@ -41,20 +44,32 @@ A practical cybersecurity portfolio documenting four authorized, hands-on labs c
     └── screenshots/
 ```
 
-## How to use this portfolio
+## Common reconnaissance command
 
-Each lab folder contains a short report covering the objective, approach, observations, security implications, and defensive recommendations. Add your own sanitized screenshots to the relevant `screenshots/` folder and link them from that lab's report.
+The labs used the following Nmap command to identify open ports and running service versions:
 
-## Evidence and accuracy notes
+```bash
+nmap <target_ip> -sV -vvv
+```
 
-This first version records only the outcomes available in my lab notes. Exact commands, target addresses, ports, credentials, flags, screenshots, and detailed vulnerability conclusions have not been added because they were not retained in those notes. Where relevant, the lab report marks these details as **to be added from personal lab evidence** rather than guessing.
+- `-sV`: probes open ports to identify service/version information.
+- `-vvv`: increases verbosity to provide more detailed scan feedback.
 
-Before publishing:
-1. Add screenshots that you captured yourself and are permitted to share.
-2. Remove passwords, tokens, session cookies, private IPs if you do not want them public, and any platform-restricted solution content.
-3. Do not publish live credentials or actual flag values.
-4. Confirm Hackviser's terms allow publication of the level of walkthrough detail you intend to share.
+## Key security lessons
+
+1. Exposed services should be identified, justified, restricted and monitored.
+2. Default or weak credentials can undermine otherwise useful security controls.
+3. Secure protocols such as SSH still require strong authentication and sound configuration.
+4. FTP and Telnet should not be exposed unnecessarily; use secure alternatives.
+5. Database services should not be reachable from untrusted networks and must use least-privilege accounts.
+6. File permissions should be restrictive. Broad permissions such as `777` are unsafe outside an isolated lab.
+
+## Source and evidence
+
+The technical narratives in these reports are based on the author's Medium article published on 29 September 2025. The original article included screenshots, but those image files are no longer available to the author. This repository therefore documents the written methodology and does not present recreated or fabricated screenshots as original evidence.
+
+Where target addresses, exact service versions, credentials, flag values or screenshots are not included in the article, they are intentionally omitted.
 
 ## Disclaimer
 
-This repository is for educational and defensive cybersecurity learning. Testing was limited to authorized training environments. The author does not endorse or accept responsibility for unauthorized access to third-party systems.
+This repository is an educational record of authorized Hackviser lab exercises. It is not an instruction to access, modify or test systems without written authorization.

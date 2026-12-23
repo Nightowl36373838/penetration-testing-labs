@@ -1,57 +1,75 @@
-# Arrow — Telnet Service Discovery
-
-## Overview
-
-Arrow is a Hackviser training lab documented as an exercise in network reconnaissance and identifying an exposed Telnet service.
+# Arrow — Telnet Enumeration and Initial Access
 
 ## Objective
 
-Identify the services exposed by the lab target, investigate the Telnet service, and understand the security implications of using an insecure remote-access protocol.
+Gain initial access to the Hackviser target and practice the lab's privilege-escalation objective.
 
-## Tools and concepts
+## Tools and services
 
 - Nmap
 - Telnet
-- Port and service enumeration
-- Remote-access security
 
 ## Methodology
 
-1. Conducted network reconnaissance against the authorized Hackviser target using Nmap.
-2. Reviewed the scan results and identified an open Telnet service.
-3. Used Telnet as the entry point for the lab exercise.
-4. Recorded the outcome and considered the security risks associated with the service.
+### 1. Reconnaissance
 
-## Findings
+The target was scanned to identify open ports and running services:
 
-- **Observed service:** Telnet
-- **Discovery method:** Nmap
-- **Recorded outcome:** Telnet was the entry point in the lab.
+```bash
+nmap <target_ip> -sV -vvv
+```
 
-Exact target address, port, command syntax, authentication details, and final lab objective are not present in the retained notes. Add these only from your own lab evidence; do not guess.
+The scan revealed an exposed Telnet service. Service/version detection helped guide the next enumeration step.
+
+### 2. Initial access
+
+Telnet was used to connect to the target:
+
+```bash
+telnet <target_ip>
+```
+
+The lab accepted default service credentials, providing access to the target host.
+
+### 3. Basic system enumeration
+
+The following commands were used:
+
+```bash
+pwd
+hostname
+```
+
+- `pwd` displays the current working directory.
+- `hostname` displays the system's hostname. In this lab, it was used as part of the flag-discovery objective.
+
+## Observations
+
+- Nmap identified an exposed Telnet service.
+- Default credentials were accepted in the training environment.
+- The Telnet session provided an initial foothold on the host.
+
+The published write-up does not state the target IP, exact port/service version, credential values, or the literal flag. These details are not reproduced here.
 
 ## Security implications
 
-Telnet does not provide the confidentiality protections expected of modern remote administration. Credentials and session data may be exposed to network interception where traffic is not otherwise protected.
+Telnet does not encrypt its session by default. Credentials and session data can therefore be exposed to interception on an untrusted network. Allowing default credentials also creates a serious access-control weakness.
 
 ## Defensive recommendations
 
-- Disable Telnet where it is not required.
-- Use SSH for secure remote administration.
-- Restrict management access to trusted networks and hosts.
-- Enforce strong authentication and multi-factor authentication where supported.
-- Monitor remote-access attempts and review authentication logs.
+- Disable Telnet and use SSH for remote administration.
+- Remove default credentials and enforce unique, strong authentication.
+- Restrict administrative services to trusted management networks.
+- Monitor authentication attempts and investigate unexpected remote logins.
+
+## Key takeaway
+
+Enumeration matters: an exposed, poorly secured legacy service can provide an attacker with an initial access path.
 
 ## Evidence
 
-Place sanitized screenshots in `screenshots/` and reference them here. Suggested evidence:
-- Nmap service-discovery output with sensitive details redacted.
-- Telnet connection evidence with credentials and flag values hidden.
-
-## Lessons learned
-
-The lab reinforced the importance of service enumeration and recognizing legacy remote-access protocols as potential security weaknesses.
+The original Medium article contained lab screenshots, but the image files are no longer available. No replacement screenshots are presented as original evidence.
 
 ## Scope
 
-This activity was performed in a Hackviser training environment. It must not be replicated against systems without explicit authorization.
+Performed in a Hackviser training environment for educational purposes.

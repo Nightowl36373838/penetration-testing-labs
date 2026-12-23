@@ -1,57 +1,97 @@
-# File Hunter — FTP Enumeration
-
-## Overview
-
-File Hunter is a Hackviser training lab documented as an exercise in network service enumeration and interacting with an FTP service.
+# File Hunter — FTP Enumeration and File Retrieval
 
 ## Objective
 
-Identify exposed services on the authorized lab target, investigate FTP, and complete the lab's file/flag objective.
+Explore the target's accessible FTP service and retrieve the hidden lab flag.
 
-## Tools and concepts
+## Tools and services
 
 - Nmap
 - FTP client
-- Service enumeration
-- File-transfer access controls
+- `pwd`, `ls`, `ls -la`, `chmod`, `get`, `cat`
 
 ## Methodology
 
-1. Used Nmap to enumerate ports and identify services on the Hackviser target.
-2. Reviewed the results and identified FTP as a service of interest.
-3. Connected to the FTP service in the lab.
-4. Completed the lab's flag objective.
+### 1. Reconnaissance
 
-Exact target address, port, commands, authentication method, file paths, and flag value are not present in the retained notes. Add details only after checking your own lab history or screenshots.
+The target was scanned with:
 
-## Findings
+```bash
+nmap <target_ip> -sV -vvv
+```
 
-- **Service investigated:** FTP
-- **Discovery method:** Nmap service/port enumeration
-- **Recorded outcome:** Connected through FTP and completed the lab flag scenario.
+The scan identified an accessible FTP service.
+
+### 2. FTP access
+
+The published walkthrough records connecting to the FTP target and authenticating with default credentials:
+
+```text
+ftp open <target_ip>
+```
+
+The exact FTP client syntax can vary by client; use the syntax supported by the client in the authorized lab environment.
+
+### 3. Directory and file enumeration
+
+The following commands were used during the lab:
+
+```text
+pwd
+ls
+ls -la
+```
+
+- `pwd` displays the current working directory.
+- `ls` lists visible files and directories.
+- `ls -la` includes hidden files and additional file details.
+
+### 4. File retrieval
+
+The walkthrough also records:
+
+```text
+chmod 777 <filename>
+get <filename>
+cat <filename>
+```
+
+- `chmod 777 <filename>` changes the file permissions to allow read, write and execute access to all users.
+- `get <filename>` downloads a file from the FTP server.
+- `cat <filename>` displays a file's contents.
+
+The lab exercise used these steps to retrieve and inspect the flag file.
+
+> **Security note:** `chmod 777` is excessively permissive and should not be treated as a recommended remediation or normal operational practice. In real environments, preserve least privilege and grant only the minimum permissions required. Do not change permissions on systems unless authorized.
+
+## Observations
+
+- Nmap identified an FTP service.
+- Default credentials were accepted in the training environment.
+- FTP access enabled directory enumeration and retrieval of the lab file.
+
+The published article does not include the target address, exact port/service version, credential values, filename or flag value.
 
 ## Security implications
 
-FTP deployments may expose credentials and transferred data if an unencrypted configuration is used. Weak access controls or anonymous access can also expose files that should not be publicly reachable.
+Unencrypted FTP can expose credentials and transferred data. Default credentials and overly broad file permissions can also expose sensitive files to unauthorized users.
 
 ## Defensive recommendations
 
-- Prefer SFTP or FTPS over unencrypted FTP.
-- Disable anonymous access unless there is a documented business requirement.
-- Apply least-privilege permissions to FTP accounts and directories.
-- Restrict access by network location and monitor file-transfer activity.
-- Keep server software patched and review access logs.
+- Replace unencrypted FTP with SFTP or properly configured FTPS.
+- Disable anonymous or default access unless explicitly required and controlled.
+- Restrict FTP access to approved users and networks.
+- Apply least-privilege file and directory permissions.
+- Monitor file access and transfer logs.
+
+## Key takeaway
+
+Service enumeration followed by careful file and directory inspection can reveal exposures that should be corrected through secure authentication and restrictive permissions.
 
 ## Evidence
 
-Add sanitized screenshots to `screenshots/`. Suggested evidence:
-- Nmap output identifying the FTP service.
-- FTP session showing the authorized lab interaction, with credentials and flag values redacted.
-
-## Lessons learned
-
-The exercise provided practice in moving from service discovery to focused enumeration of a file-transfer service.
+The original Medium article contained lab screenshots, but the image files are no longer available. No replacement screenshots are presented as original evidence.
 
 ## Scope
 
-This activity was performed in a Hackviser training environment. It must not be replicated against systems without explicit authorization.
+Performed in a Hackviser training environment for educational purposes.

@@ -1,60 +1,91 @@
-# Query Gate — MySQL Service Enumeration
-
-## Overview
-
-Query Gate is a Hackviser training lab documented as an exercise in identifying a MySQL service and exploring database contents using SQL.
+# Query Gate — MySQL Enumeration and SQL Exploration
 
 ## Objective
 
-Discover the database service exposed by the authorized lab target, connect within the training environment, and use SQL to inspect database structures and complete the lab objective.
+Access the MySQL service in the authorized lab, navigate database structures and locate the hidden lab data.
 
-## Tools and concepts
+## Tools and services
 
 - Nmap
 - MySQL client
 - SQL
-- Database and table enumeration
 
 ## Methodology
 
-1. Used Nmap to identify services on the Hackviser target.
-2. Identified MySQL as a service of interest.
-3. Connected to the MySQL service within the lab.
-4. Used SQL commands to explore databases and tables.
-5. Completed the lab's flag objective.
+### 1. Reconnaissance
 
-Exact target address, port, commands, credentials, database/table names, and flag value are not present in the retained notes. Add these only from your own lab evidence.
+Nmap identified a running MySQL service on **TCP port 3306**.
 
-## Findings
+The general scan command used in the warmup labs was:
 
-- **Service identified:** MySQL
-- **Discovery method:** Nmap
-- **Recorded outcome:** Connected to MySQL, navigated database structures with SQL, and completed the lab flag objective.
+```bash
+nmap <target_ip> -sV -vvv
+```
+
+### 2. MySQL connection
+
+The walkthrough records connecting to the MySQL service using the `root` account:
+
+```bash
+mysql -u root -h <target_host> -P 3306 -p
+```
+
+- `-u root` specifies the MySQL root username.
+- `-h <target_host>` specifies the database host.
+- `-P 3306` specifies the MySQL port.
+- `-p` prompts for the password.
+
+The published article describes successful access using the default root credentials in the training environment. No credential value is published here.
+
+### 3. Database enumeration
+
+The following SQL statements were used:
+
+```sql
+SHOW DATABASES;
+SELECT DATABASE();
+SHOW TABLES;
+USE <database_name>;
+SELECT * FROM <table_name>;
+```
+
+- `SHOW DATABASES;` lists databases available to the account.
+- `SELECT DATABASE();` displays the currently selected database.
+- `SHOW TABLES;` lists tables in the selected database.
+- `USE <database_name>;` selects a database.
+- `SELECT * FROM <table_name>;` retrieves rows from the specified table.
+
+These commands were used to navigate the database and locate the lab flag.
+
+## Observations
+
+- MySQL was identified on TCP port 3306.
+- The lab allowed connection using the MySQL `root` account and default credentials.
+- SQL commands were used to enumerate databases and tables and locate the flag.
+
+The published article does not provide database names, table names, exact server version or flag value.
 
 ## Security implications
 
-An unnecessarily exposed database service can increase the attack surface. Weak credentials, excessive database privileges, insecure network exposure, and unpatched database software can put data at risk.
+A database service exposed to untrusted networks, especially one permitting privileged access with default credentials, can expose sensitive information and enable unauthorized database modification.
 
 ## Defensive recommendations
 
-- Do not expose database ports directly to untrusted networks.
-- Restrict database access to approved application hosts and administrators.
-- Use unique, strong credentials and rotate them according to policy.
-- Apply least-privilege permissions to database accounts.
-- Encrypt connections where supported.
-- Patch the database server and audit access regularly.
+- Do not expose MySQL directly to untrusted networks.
+- Restrict database connections to approved application hosts and administrators.
+- Replace default credentials and avoid using the root account for routine application access.
+- Create dedicated accounts with least-privilege permissions.
+- Require encrypted connections where appropriate.
+- Patch the database server and audit authentication and query activity.
+
+## Key takeaway
+
+Database services are high-value assets. Network exposure, weak credentials and excessive privileges can turn a database into a major security risk.
 
 ## Evidence
 
-Add sanitized screenshots to `screenshots/`. Suggested evidence:
-- Nmap output identifying MySQL.
-- Redacted database connection and SQL exploration evidence.
-- Lab completion evidence with credentials and flag values obscured.
-
-## Lessons learned
-
-The exercise demonstrated how network reconnaissance can identify database services and how database structure can be explored using SQL in a controlled environment.
+The original Medium article contained lab screenshots, but the image files are no longer available. No replacement screenshots are presented as original evidence.
 
 ## Scope
 
-This activity was performed in a Hackviser training environment. It must not be replicated against systems without explicit authorization.
+Performed in a Hackviser training environment for educational purposes.
