@@ -1,10 +1,10 @@
-# Hackviser Warmup Machines — Penetration Testing Portfolio
+# Penetration Testing Portfolio
 
-A practical portfolio documenting four beginner-level Hackviser Warmup Machines completed by **Muse Abdulrahmon**: Arrow, File Hunter, Secure Command, and Query Gate.
+A practical portfolio documenting four beginner-level Hackviser Warmup Machines completed by Muse Abdulrahmon: Arrow, File Hunter, Secure Command, and Query Gate.
 
-The reports are based on the author's published Medium write-up, **“My Hackviser Warmup Journey: 4 Labs That Kickstarted My Penetration Testing Skills”** (29 September 2025), and preserve the techniques and outcomes described there.
+The reports are based on the author's published Medium write-up, “My Hackviser Warmup Journey: 4 Labs That Kickstarted My Penetration Testing Skills” (29 September 2025), and preserve the techniques and outcomes described there.
 
-> **Authorization and scope:** These activities were carried out in Hackviser training environments. The commands and techniques are documented for education and authorized security testing only. Never test systems without explicit permission.
+> Authorization and scope: These activities were carried out in Hackviser training environments. The commands and techniques are documented for education and authorized security testing only. Never test systems without explicit permission.
 
 ## Projects
 
