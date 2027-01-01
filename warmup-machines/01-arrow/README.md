@@ -1,17 +1,17 @@
-# Arrow — Telnet Enumeration and Initial Access
+Arrow — Telnet Enumeration and Initial Access
 
-## Objective
+Objective
 
 Gain initial access to the Hackviser target and practice the lab's privilege-escalation objective.
 
-## Tools and services
+Tools and services
 
 - Nmap
 - Telnet
 
-## Methodology
+Methodology
 
-### 1. Reconnaissance
+1. Reconnaissance
 
 The target was scanned to identify open ports and running services:
 
@@ -21,7 +21,7 @@ nmap <target_ip> -sV -vvv
 
 The scan revealed an exposed Telnet service. Service/version detection helped guide the next enumeration step.
 
-### 2. Initial access
+2. Initial access
 
 Telnet was used to connect to the target:
 
