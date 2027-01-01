@@ -1,75 +1,81 @@
-# Hackviser Warmup Machines — Penetration Testing Portfolio
+# Penetration Testing & Cybersecurity Portfolio
 
-A practical portfolio documenting four beginner-level Hackviser Warmup Machines completed by **Muse Abdulrahmon**: Arrow, File Hunter, Secure Command, and Query Gate.
+A practical cybersecurity portfolio documenting hands-on penetration testing exercises, web application security assessments, vulnerability exploitation and technical security analysis.
 
-The reports are based on the author's published Medium write-up, **“My Hackviser Warmup Journey: 4 Labs That Kickstarted My Penetration Testing Skills”** (29 September 2025), and preserve the techniques and outcomes described there.
+This repository showcases practical experience with offensive security tools, vulnerability assessment methodologies and security documentation.
 
-> **Authorization and scope:** These activities were carried out in Hackviser training environments. The commands and techniques are documented for education and authorized security testing only. Never test systems without explicit permission.
+## Portfolio Projects
 
-## Projects
+### 1. Web Application Security Assessments
 
-| Lab | Primary focus | Main services / tools |
-|---|---|---|
-| [Arrow](./01-arrow/README.md) | Initial access and privilege escalation | Nmap, Telnet |
-| [File Hunter](./02-file-hunter/README.md) | FTP enumeration and file retrieval | Nmap, FTP, Linux file commands |
-| [Secure Command](./03-secure-command/README.md) | SSH access and system enumeration | Nmap, SSH, Linux commands |
-| [Query Gate](./04-query-gate/README.md) | MySQL access and database enumeration | Nmap, MySQL, SQL |
+Directory: `capt-projects/idor-assessments/`
 
-## Skills demonstrated
+A collection of web application security assessments focused on identifying and demonstrating Insecure Direct Object Reference (IDOR) vulnerabilities.
 
-- Network reconnaissance and service/version detection with Nmap
-- Enumeration of Telnet, FTP, SSH and MySQL services
-- Working with remote command-line services in a controlled lab
-- Basic Linux navigation, identity and file-permission commands
-- Database discovery and SQL queries
-- Identifying risks associated with default credentials and exposed services
-- Translating technical observations into defensive recommendations
+Areas covered:
+- Object-level authorization testing.
+- HTTP request inspection and manipulation.
+- Identification of insecure access controls.
+- Assessment of unauthorized data access and modification.
+- Evidence collection and technical reporting.
 
-## Repository layout
+Tools: Burp Suite, Browser Developer Tools.
 
-```text
-hackviser-penetration-testing-labs/
-├── README.md
-├── 01-arrow/
-│   ├── README.md
-│   └── screenshots/
-├── 02-file-hunter/
-│   ├── README.md
-│   └── screenshots/
-├── 03-secure-command/
-│   ├── README.md
-│   └── screenshots/
-└── 04-query-gate/
-    ├── README.md
-    └── screenshots/
-```
+### 2. Common Vulnerability Assessments
 
-## Common reconnaissance command
+Directory: `common-vulnerabilities/`
 
-The labs used the following Nmap command to identify open ports and running service versions:
+A collection of 12 practical vulnerability exploitation assessments conducted in controlled laboratory environments.
 
-```bash
-nmap <target_ip> -sV -vvv
-```
+Each assessment includes supporting screenshots and technical documentation.
 
-- `-sV`: probes open ports to identify service/version information.
-- `-vvv`: increases verbosity to provide more detailed scan feedback.
+The projects demonstrate practical vulnerability investigation, exploitation and evidence documentation across different technologies and services.
 
-## Key security lessons
+### 3. Foundational Penetration Testing Labs
 
-1. Exposed services should be identified, justified, restricted and monitored.
-2. Default or weak credentials can undermine otherwise useful security controls.
-3. Secure protocols such as SSH still require strong authentication and sound configuration.
-4. FTP and Telnet should not be exposed unnecessarily; use secure alternatives.
-5. Database services should not be reachable from untrusted networks and must use least-privilege accounts.
-6. File permissions should be restrictive. Broad permissions such as `777` are unsafe outside an isolated lab.
+Directory: `warmup-machines/`
 
-## Source and evidence
+A collection of foundational penetration testing exercises covering:
 
-The technical narratives in these reports are based on the author's Medium article published on 29 September 2025. The original article included screenshots, but those image files are no longer available to the author. This repository therefore documents the written methodology and does not present recreated or fabricated screenshots as original evidence.
+- Arrow
+- File Hunter
+- Secure Command
+- Query Gate
 
-Where target addresses, exact service versions, credentials, flag values or screenshots are not included in the article, they are intentionally omitted.
+These exercises document practical problem-solving, technical investigation and foundational penetration testing techniques.
+
+## Technical Skills & Tools
+
+Penetration Testing: Nmap, Metasploit, Burp Suite, FFUF, Gobuster.
+
+Web Application Security: IDOR testing, HTTP request analysis, access control assessment.
+
+Network Security: Network reconnaissance, port scanning and service enumeration.
+
+Operating Systems: Kali Linux, Windows and Linux.
+
+Security Frameworks: MITRE ATT&CK, NIST Cybersecurity Framework, OWASP security principles.
+
+## Methodology
+
+My practical assessments follow a structured approach:
+
+1. Reconnaissance and information gathering.
+2. Service and application enumeration.
+3. Vulnerability identification and analysis.
+4. Controlled exploitation and validation.
+5. Evidence collection.
+6. Risk assessment and remediation recommendations.
+7. Technical documentation and reporting.
+
+## Documentation Standards
+
+Projects are documented with relevant technical explanations, supporting evidence, assessment methodology, observed results and security recommendations where applicable.
+
+## Professional Focus
+
+Interested in penetration testing, vulnerability assessment, application security and offensive security operations, with a continued commitment to practical learning and technical development.
 
 ## Disclaimer
 
-This repository is an educational record of authorized Hackviser lab exercises. It is not an instruction to access, modify or test systems without written authorization.
+All security assessments and exploitation activities documented in this repository were conducted within controlled laboratory environments for educational purposes. Testing against systems without explicit authorisation is prohibited.
