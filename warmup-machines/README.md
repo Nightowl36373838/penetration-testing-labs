@@ -73,3 +73,9 @@ Where target addresses, exact service versions, credentials, flag values or scre
 ## Disclaimer
 
 This repository is an educational record of authorized Hackviser lab exercises. It is not an instruction to access, modify or test systems without written authorization.
+
+## Portfolio Overview
+
+This collection demonstrates practical experience in network reconnaissance, service enumeration, remote access assessment, and basic system enumeration.
+
+Each project documents the testing methodology, technical observations, security implications, and recommended defensive measures.
